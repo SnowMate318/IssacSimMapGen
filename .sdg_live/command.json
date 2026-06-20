@@ -1,0 +1,9 @@
+﻿{
+    "id":  "2026-06-16T10:32:51.7424186+09:00",
+    "script":  "C:\\projects\\gen_dataset\\scripts\\live\\preview_dataset_stage.py",
+    "args":  [
+                 "--frame-id",
+                 "layout_001_scenario_001_frame_0001",
+                 "--show-zones"
+             ]
+}

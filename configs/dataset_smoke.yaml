@@ -1,0 +1,103 @@
+{
+  "dataset": {
+    "name": "warehouse_v1_smoke",
+    "seed": 20260616,
+    "num_layouts": 3,
+    "scenarios_per_layout": 2,
+    "lighting_per_scenario": 1,
+    "cameras_per_lighting": 2
+  },
+  "paths": {
+    "source_usd_dir": "C:/workspace/warehouse_dataset",
+    "output_root": "C:/workspace/warehouse_dataset_generated"
+  },
+  "source_usds": [
+    "warehouse_simple_data.usd"
+  ],
+  "source_scene_roots": [
+    {"usd": "warehouse_simple_data.usd", "prim_path": "/World/full_warehouse", "offset": [0.0, 0.0, 0.0], "weight": 0.45, "rack_fixed": true},
+    {"usd": "warehouse_simple_data.usd", "prim_path": "/World/warehouse_multiple_shelves", "offset": [50.0, 0.0, 0.0], "weight": 0.30, "rack_fixed": true},
+    {"usd": "warehouse_simple_data.usd", "prim_path": "/World/warehouse", "offset": [100.0, 0.0, 0.0], "weight": 0.20, "rack_fixed": true},
+    {"usd": "warehouse_simple_data.usd", "prim_path": "/World/warehouse_with_forklifts", "offset": [150.0, 0.0, 0.0], "weight": 0.05, "rack_fixed": false}
+  ],
+  "split": {
+    "train": [1, 1],
+    "val": [2, 2],
+    "test": [3, 3]
+  },
+  "scenario_probability": {
+    "normal_operation": 0.45,
+    "busy_operation": 0.30,
+    "cluttered_aisle": 0.10,
+    "low_light": 0.07,
+    "rare_hazard": 0.05,
+    "nearly_empty": 0.03
+  },
+  "randomization": {
+    "realistic": 0.60,
+    "weak": 0.30,
+    "strong": 0.10
+  },
+  "strata": {
+    "brightness": ["bright", "medium", "bright", "medium", "dark"],
+    "object_density": ["low", "high"],
+    "occlusion": ["low", "high"],
+    "camera_distance": ["near", "far"]
+  },
+  "layout": {
+    "width_m": [20.0, 35.0],
+    "length_m": [30.0, 55.0],
+    "ceiling_height_m": [5.0, 9.0],
+    "rack_rows": [3, 5],
+    "racks_per_row": [4, 8],
+    "aisle_width_m": [2.0, 4.0],
+    "cross_aisles": [0, 1]
+  },
+  "camera": {
+    "resolution": [640, 360],
+    "profile_weights": {
+      "ceiling": 0.80,
+      "robot": 0.15,
+      "worker": 0.05
+    },
+    "model_weights": {
+      "ceiling": {"fisheyeOpenCV": 0.85, "pinhole": 0.15},
+      "robot": {"pinhole": 1.0},
+      "worker": {"pinhole": 1.0}
+    }
+  },
+  "objects": {
+    "count_scale": 0.20,
+    "use_source_assets": true,
+    "proxy_fallback": false
+  },
+  "source_assets": {
+    "require_complete_bundle": true,
+    "max_unresolved_references": 0,
+    "required_structure": ["floor", "wall", "ceiling", "light"]
+  },
+  "physics": {
+    "enabled": true,
+    "settle_seconds": 2.0,
+    "fps": 60,
+    "dynamic_classes": ["box", "pallet", "obstacle"]
+  },
+  "validation": {
+    "max_stage_semantic_checks": 6,
+    "thresholds": {
+      "invalid_depth_ratio": 0.01,
+      "min_rgb_bytes": 1024
+    }
+  },
+  "capture": {
+    "outputs": {
+      "rgb": true,
+      "depth": true,
+      "semantic": true,
+      "instance": true,
+      "bbox_2d": true,
+      "bbox_3d": true,
+      "normals": true
+    }
+  }
+}

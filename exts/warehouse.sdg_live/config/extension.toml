@@ -1,0 +1,8 @@
+[package]
+version = "0.1.0"
+title = "Warehouse SDG Live Runner"
+description = "Runs saved warehouse SDG project scripts inside a live Isaac Sim session."
+category = "Warehouse"
+
+[[python.module]]
+name = "warehouse.sdg_live"
